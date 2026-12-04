@@ -146,7 +146,7 @@ header{background:#fff;color:var(--ink);border-color:var(--line)}header .lw{disp
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 @media(max-width:860px){.prog{grid-template-columns:minmax(0,1fr)}}
 /* footer */
-footer{background:var(--deep);color:#cfe2e4}
+footer{background:var(--deep);color:#cfe2e4;padding-bottom:120px!important}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
 footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}footer a{text-decoration:none}footer a:hover{color:#fff}
 .copy{border-top:1px solid #2c5a68;margin-top:36px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
@@ -256,14 +256,17 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
 @media(max-width:760px){.fgrid2,.trio{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.vs table{font-size:14px}.vs th,.vs td{padding:10px 8px}}
 .hero .scroll-hint{display:none}
-.promo{position:absolute;left:50%;bottom:clamp(20px,4vw,40px);transform:translateX(-50%);z-index:2;width:min(640px,calc(100% - 32px));display:flex;align-items:center;gap:16px;padding:14px 18px 14px 14px;border:0;border-radius:22px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 18px 40px -18px rgba(0,0,0,.5);color:var(--ink);text-align:left;cursor:pointer;font:inherit;animation:rise .8s 1.4s ease both}
+.promo-wrap{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:min(600px,calc(100% - 24px));animation:rise .8s 1.4s ease both}
+.promo-wrap.hide{display:none}
+.promo{width:100%;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);box-shadow:0 18px 40px -16px rgba(15,35,64,.45);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.promo-x{position:absolute;top:-12px;right:-6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
 .promo:hover{background:#fff}
 .promo-th{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover}
-.promo-tx{flex:1;min-width:0;display:grid;gap:4px}.promo-tx>span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.promo-tx{flex:1;min-width:0;display:grid;gap:3px}.promo-tx>span{display:flex;align-items:center;gap:8px;min-width:0}.promo-tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.promo-tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.new-b{flex:none}
 .promo-tx b{font-size:17px}.promo-tx small{color:var(--mute);font-size:14px}
 .promo>svg{flex:none;color:var(--mute)}
 .new-b{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#2f7a70;padding:3px 10px;border-radius:99px}
-@media(max-width:760px){.promo{position:relative;left:auto;bottom:auto;transform:none;margin:14px auto 6px;width:calc(100% - 24px);display:flex;background:#fff;border:1px solid var(--line)}}
+@media(max-width:600px){.promo{gap:12px;padding:10px 12px 10px 10px;border-radius:18px}.promo-th{width:50px!important;height:50px!important;border-radius:12px!important}.promo-tx b{font-size:15px!important}.promo-tx small{font-size:13px!important}}
 .bmodal{align-items:flex-end;padding:0;background:rgba(5,20,30,.55)}
 .bsheet{position:relative;width:min(760px,100%);max-height:92svh;display:flex;flex-direction:column;background:var(--bg);border-radius:26px 26px 0 0;animation:sheet .35s ease both}
 @keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
@@ -318,12 +321,16 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
     <h1>한국심리교육협회</h1>
     <p>심리학적 이해와 전문적인 교육을 바탕으로 사람의 마음을 이해하고 건강한 변화를 지원하는 상담 전문가를 양성합니다.</p>
   </div>
+</section>
+
+<div class="promo-wrap" id="promoWrap">
   <button type="button" class="promo" data-brochure>
     <img src="images/about3.jpg" alt="" class="promo-th">
     <span class="promo-tx"><span><em class="new-b">NEW</em><b>2026 하반기 마음성장 프로그램</b></span><small>교육 과정 및 안내서를 확인해보세요.</small></span>
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
   </button>
-</section>
+  <button type="button" class="promo-x" id="promoX" aria-label="배너 닫기">×</button>
+</div>
 
 <section class="band" id="about">
   <div class="wrap about">
@@ -695,6 +702,9 @@ document.querySelectorAll('[data-brochure]').forEach(b=>b.addEventListener('clic
 bm.addEventListener('click',e=>{if(e.target===bm||e.target.closest('[data-bclose]'))closeB()});
 document.addEventListener('keydown',e=>{if(!bm.classList.contains('open'))return;if(e.key==='Escape')closeB();if(e.key==='ArrowRight')bGo(bi+1);if(e.key==='ArrowLeft')bGo(bi-1)});
 $('#bApply').addEventListener('click',()=>{closeB();open()});
+/* 따라다니는 배너 닫기 (이번 방문 동안 숨김) */
+const pw=$('#promoWrap');try{if(sessionStorage.getItem('promoHide'))pw.classList.add('hide')}catch(_){}
+$('#promoX').addEventListener('click',()=>{pw.classList.add('hide');try{sessionStorage.setItem('promoHide','1')}catch(_){}});
 
 $('#close').onclick=close;$('#again').onclick=close;
 modal.addEventListener('click',e=>{if(e.target===modal)close()});
