@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교육원 홈페이지 템플릿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 공공 교육기관 — 신뢰감 있고 차분하지만 따뜻하게
+   IDEA: 기관 안내 브로슈어를 펼쳐 넘기듯 이어지는 섹션
+   PICTURE: 히어로에 겹겹의 언덕과 길을 걷는 사람들(성장의 여정) 일러스트
+   COLOUR and TYPE: 딥 틸 #0e3a4a / 연한 민트 그레이 / 코랄 #ff6b4a, IBM Plex Sans KR + Noto Sans KR
+   LAYOUT: 원본과 같은 순서 — 헤더·히어로·소개·갤러리 배너·핵심사업·연구진·비전·프로그램·푸터·신청 팝업 */
+:root,:root[data-theme=dark]{color-scheme:light!important;
+--bg:light-dark(#ffffff,#0b1a20);--ink:light-dark(#14262d,#e6eef0);--mute:light-dark(#5a6e75,#9fb3b9);
+--deep:#0f2340;--soft:light-dark(#eef4f2,#12262e);--card:light-dark(#ffffff,#152b33);
+--line:light-dark(#d9e4e1,#24404a);--acc:#12b5a5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.label{color:var(--acc);font-weight:700;font-size:14px;margin-bottom:10px}
+.lead{color:var(--mute);max-width:62ch;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:0;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;background:var(--deep);color:#fff}
+.btn:hover{background:var(--acc)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:transparent;color:#fff;border-bottom:1px solid transparent;transition:background .35s,color .35s,border-color .35s}
+header .logo small{color:rgba(255,255,255,.75)}
+header .burger{background:rgba(255,255,255,.18)}
+header .menu a:hover{background:rgba(255,255,255,.15)}
+header .lw{display:block}header .lc{display:none}
+header.solid{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);color:var(--ink);border-color:var(--line)}
+header.solid .logo small{color:var(--mute)}header.solid .burger{background:var(--soft)}header.solid .menu a:hover{background:var(--soft)}
+header.solid .lw{display:none}header.solid .lc{display:block}
+.menu .cta{background:var(--acc);color:#fff!important;border-radius:99px;padding-inline:18px}
+@media(max-width:860px){header .menu{color:var(--ink)}}
+/* intro splash */
+.splash{position:fixed;inset:0;z-index:60;background:#fff;display:grid;place-items:center;text-align:center;transition:opacity .7s,visibility .7s}
+.splash.hide{opacity:0;visibility:hidden}
+.splash h1{font-size:clamp(40px,8vw,72px);color:var(--deep);letter-spacing:.04em;margin-top:14px}
+.splash p{margin:6px 0 0;font-size:13px;letter-spacing:.18em;color:var(--mute)}
+.splash>div{animation:rise .8s ease both}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{display:block;font:700 18px "IBM Plex Sans KR",sans-serif}.logo small{display:block;max-width:240px;line-height:1.25;font-size:10px;color:var(--mute);letter-spacing:.02em}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:500}
+.menu a:hover{background:var(--soft)}
+.burger{display:none;width:44px;height:44px;border:0;background:var(--soft);border-radius:10px;color:inherit;font-size:20px;cursor:pointer}
+@media(max-width:860px){.burger{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px}.menu.open{display:flex}}
+/* hero */
+.hero{color:#fff;position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;background:#0e3a4a}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;animation:zoom 14s ease-out both}
+.hero::after{display:none;content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,20,26,.55) 0%,rgba(5,20,26,.35) 45%,rgba(5,20,26,.7) 100%)}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;position:relative;z-index:1;width:100%;padding-top:64px;text-align:center;justify-items:center}
+.hero h1{font-size:clamp(40px,7.5vw,84px);letter-spacing:-.02em;animation:rise .9s .9s ease both;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero p{color:rgba(255,255,255,.88);max-width:34ch;font-size:clamp(16px,2vw,20px);margin:0;animation:rise .9s 1.05s ease both}
+.hero .label{color:#fff;letter-spacing:.24em;font-size:13px;font-weight:500;margin:0;animation:rise .9s .8s ease both}
+.hero .scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:1;color:rgba(255,255,255,.8);flex-direction:column}
+.hero .scroll-hint i{background:rgba(255,255,255,.8)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero svg.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(200px,30vw,380px)}
+.scroll-hint{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.scroll-hint i{width:1px;height:28px;background:var(--mute);display:inline-block;animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1)}100%{transform:scaleY(.2);transform-origin:bottom}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pic{border-radius:16px;overflow:hidden;aspect-ratio:488/768;position:relative}
+.pic img,.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.photo img{width:100%;height:auto;display:block}
+.slides img{width:100%;height:100%;object-fit:contain;display:block}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.values img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 14px 30px -20px rgba(15,35,64,.5)}
+@media(max-width:760px){.values{grid-template-columns:minmax(0,1fr);max-width:440px;margin-inline:auto}}
+.courses img{flex:0 0 min(440px,86%);width:min(440px,86%);height:auto;border-radius:18px;scroll-snap-align:start;box-shadow:0 14px 30px -20px rgba(15,35,64,.5)}
+.logo img{height:46px;width:auto;display:block}
+.splash img{display:block}
+.pic:nth-child(2){transform:translateY(28px)}
+.pic svg{width:100%;height:100%;display:block}
+.pic span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.45);color:#fff;font-size:13px;padding:3px 10px;border-radius:99px}
+.stats{display:flex;flex-wrap:wrap;gap:32px;margin-top:28px}
+.stats b{display:block;font:700 clamp(32px,4vw,44px) "IBM Plex Sans KR";color:var(--acc)}.stats span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+/* gallery banner */
+.gbanner{position:relative;border-radius:24px;overflow:hidden;background:#0f2340}
+.gbanner img{display:block;width:100%;height:auto}
+.gbtn{position:absolute;right:clamp(14px,3vw,36px);bottom:clamp(14px,3vw,36px)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:760px){.hero{min-height:0;display:block;padding-top:64px;background:var(--bg)}.hero .bg{position:static;height:auto;animation:none}.hero .scroll-hint{display:none}
+header{background:#fff;color:var(--ink);border-color:var(--line)}header .lw{display:none}header .lc{display:block}header .burger{background:var(--soft)}header .logo small{display:none}
+.gbtn{min-height:36px;padding:0 14px;font-size:13px}}
+.gbanner svg{position:absolute;inset:0;width:100%;height:100%}
+.gbanner div{position:relative;padding:clamp(28px,5vw,56px)}
+.gbanner h2{margin-bottom:10px}.gbanner p{color:#d6e6e8;margin:0 0 20px}
+/* carousels */
+.soft{background:var(--bg);border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:inherit;font-size:18px;cursor:pointer}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.track>*{scroll-snap-align:start;flex:0 0 min(360px,84%)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px -18px rgba(14,58,74,.35);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -20px rgba(14,58,74,.45)}
+.cover{margin:-26px -26px 6px;aspect-ratio:16/10;border-radius:22px 22px 0 0;overflow:hidden;position:relative}
+.cover svg{width:100%;height:100%;display:block}
+.cover .icon{position:absolute;left:20px;bottom:-24px;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.person .photo{margin:-26px -26px 6px;border-radius:22px 22px 0 0;overflow:hidden;align-self:stretch}
+.person .photo svg{width:100%;height:100%;display:block}
+.vision{background:var(--bg);border-top:1px solid var(--line)}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);padding:4px 12px;border-radius:99px}
+.card p{margin:0;color:var(--mute)}.hash{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.hash span{font-size:13px;color:var(--mute);background:var(--soft);padding:3px 10px;border-radius:8px}
+.icon{width:56px;height:56px;border-radius:16px;background:var(--deep);display:grid;place-items:center}
+.swipe{font-size:13px;color:var(--mute);margin-top:6px}
+.person{align-items:flex-start}.avatar{width:84px;height:84px;border-radius:50%;overflow:hidden}
+.role{font-size:14px;color:var(--acc);font-weight:700}
+.person ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+/* vision */
+.goals{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.goals li{border-top:2px solid var(--ink);padding:16px 4px 0}
+.goals b{font:700 28px "IBM Plex Sans KR";color:var(--acc);display:block}.goals p{margin:6px 0 0;color:var(--mute)}
+/* program */
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.new{display:inline-block;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.slider{position:relative;border-radius:20px;overflow:hidden;background:#fff;max-width:440px;margin-inline:auto}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}
+.slides>div{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:488/768;background:#fff}.slides svg{width:100%;height:100%;display:block}
+.sbar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:10px;gap:8px}
+.sbar button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:18px;cursor:pointer}
+.count{background:rgba(0,0,0,.45);color:#fff;font-size:14px;padding:4px 12px;border-radius:99px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px auto 0;max-width:440px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:488/768;background:none}
+.thumbs button.on{border-color:var(--acc)}.thumbs svg{width:100%;height:100%;display:block}
+.file{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:20px 0;background:var(--card)}
+.file b{display:block}.file small{color:var(--mute)}
+.terms{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}.terms li{display:flex;gap:10px}.terms li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-top:9px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media(max-width:860px){.prog{grid-template-columns:minmax(0,1fr)}}
+/* footer */
+footer{background:var(--deep);color:#cfe2e4}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}footer a{text-decoration:none}footer a:hover{color:#fff}
+.copy{border-top:1px solid #2c5a68;margin-top:36px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
+@media(max-width:700px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,20,25,.6);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+.modal.open{display:flex}
+.sheet{background:var(--bg);border-radius:20px;max-width:560px;width:100%;padding:clamp(20px,4vw,32px);position:relative}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);color:inherit;font-size:22px;cursor:pointer}
+.info{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--mute);margin:16px 0}
+.info p{margin:0 0 4px}
+.f{display:grid;gap:6px;margin-bottom:14px}.f label{font-weight:500;font-size:15px}
+.f input[type=text],.f input[type=tel],.f input[type=number]{font:16px "Noto Sans KR";padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:inherit;min-height:44px}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.err{color:#d93d1f;font-size:14px;min-height:20px}
+.done{text-align:center;padding:30px 0}
+.psearch{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 8px}
+.psearch input,.psearch select{font:16px "Noto Sans KR";min-height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:inherit}
+.psearch input{flex:1 1 240px;padding-left:44px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235a6e75' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l4 4'/%3E%3C/svg%3E") no-repeat 18px center}
+.psearch select{flex:0 1 160px}
+.pmeta{font-size:14px;color:var(--mute);margin:0 0 14px;min-height:20px}
+.person{cursor:pointer;text-align:left;font:inherit;color:inherit}
+.empty{flex:1 0 100%!important;padding:40px 20px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:20px}
+.psheet{max-width:820px}
+.pgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.pphoto img{width:100%;height:auto;display:block;border-radius:16px;background:var(--soft)}
+.pphoto .ph{aspect-ratio:1;border-radius:16px;background:var(--soft);display:grid;place-items:center;font:700 56px "IBM Plex Sans KR";color:var(--deep)}
+.preg{margin:0 0 6px;color:var(--mute);font-size:15px}
+.psheet h4{font:700 14px "Noto Sans KR";color:var(--acc);margin:20px 0 6px}
+.psheet p{margin:0;white-space:pre-line}
+#pCareer{margin:0;padding-left:18px;display:grid;gap:4px}
+@media(max-width:700px){.pgrid{grid-template-columns:minmax(0,1fr)}.pphoto{max-width:260px}}
+.sample{font-size:13px;color:var(--mute);text-align:center;padding:10px;background:var(--soft)}
+</style>
+</head>
+<body>
+<div class="splash" id="splash" aria-hidden="true">
+  <div><img src="images/logo.png" alt="" width="900" height="291" style="width:min(420px,72vw);height:auto"></div>
+</div>
+
+<header id="hdr">
+  <nav class="nav">
+    <a class="logo" href="#top" aria-label="홈">
+      <img class="lw" src="images/logo_w.png" alt="한국심리교육협회" width="900" height="291">
+      <img class="lc" src="images/logo.png" alt="한국심리교육협회" width="900" height="291">
+    </a>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="#about">기관소개</a></li><li><a href="#business">비즈니스</a></li><li><a href="#people">연구진</a></li><li><a href="#gallery">갤러리</a></li><li><a class="cta" href="#program">문의하기</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <img class="bg" src="images/hero.jpg" alt="강의실에서 강의하는 상담 교육 현장" width="1672" height="941">
+  <div class="sr-only">
+    <div class="label">KOREA ASSOCIATION FOR PSYCHOLOGICAL COUNSELING EDUCATION</div>
+    <h1>한국심리교육협회</h1>
+    <p>심리학적 이해와 전문적인 교육을 바탕으로 사람의 마음을 이해하고 건강한 변화를 지원하는 상담 전문가를 양성합니다.</p>
+  </div>
+  <div class="scroll-hint">스크롤하여 더 알아보기<i></i></div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <div class="label">ABOUT US</div>
+      <h2>마음을 이해하는 전문가, 함께 길러 갑니다</h2>
+      <p class="lead">한국심리교육협회는 심리학적 이해와 체계적인 교육을 바탕으로, 사람의 마음을 깊이 이해하고 건강한 변화를 돕는 상담 전문가를 양성합니다. 이론부터 실습·슈퍼비전까지 현장에서 바로 쓰이는 교육을 제공합니다.</p>
+      <div class="stats"><div><b>10k+</b><span>양성된 전문가</span></div><div><b>95%</b><span>교육 만족도</span></div></div>
+    </div>
+    <div class="pics"><div class="pic"><img src="images/about1.jpg" alt="1:1 상담 장면" loading="lazy"></div><div class="pic"><img src="images/about2.jpg" alt="집단 상담 모임" loading="lazy"></div><div class="pic"><img src="images/about3.jpg" alt="강의 장면" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="band" id="gallery" style="padding-top:0">
+  <div class="wrap gbanner">
+    <img src="images/gallery.jpg" alt="GALLERY — 교육의 현장, 함께 성장하는 전문가들" width="2172" height="724">
+    <a class="btn gbtn" href="#program">갤러리 보러 가기 →</a>
+  </div>
+</section>
+
+<section class="band soft" id="business">
+  <div class="wrap">
+    <div class="head"><div><div class="label">PROGRAMS</div><h2>교육 과정</h2></div><div class="arrows" data-for="bizTrack"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
+    <div class="track courses" id="bizTrack"><img src="images/course1.jpg" alt="기초 과정 — 상담의 기초와 심리학적 이해" loading="lazy"><img src="images/course2.jpg" alt="심화 과정 — 상담 실제와 사례 중심 역량 강화" loading="lazy"><img src="images/course3.jpg" alt="실습·슈퍼비전 — 실무 경험과 전문적 피드백" loading="lazy"><img src="images/course4.jpg" alt="전문가 자격과정 — 상담 전문가로서의 자격과 윤리 확립" loading="lazy"></div>
+    <div class="swipe">← 좌우로 넘겨 보세요 →</div>
+  </div>
+</section>
+
+<section class="band" id="people">
+  <div class="wrap">
+    <div class="head"><div><div class="label">FACULTY &amp; RESEARCHERS</div><h2>연구진 및 교수진</h2><p class="lead">현장 경험이 풍부한 상담·교육 전문가들이 함께합니다.</p></div><div class="arrows" data-for="pplTrack"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
+    <div class="psearch">
+      <label class="sr-only" for="q">이름 검색</label>
+      <input id="q" type="search" placeholder="이름으로 검색" autocomplete="off" enterkeyhint="search">
+      <label class="sr-only" for="reg">지역</label>
+      <select id="reg"><option value="">전체 지역</option></select>
+    </div>
+    <p class="pmeta" id="pmeta" aria-live="polite"></p>
+    <div class="track" id="pplTrack"></div>
+  </div>
+</section>
+
+<section class="band vision" id="vision">
+  <div class="wrap">
+    <div class="label">OUR VALUES</div><h2>협회가 지향하는 교육</h2>
+    <div class="values"><img src="images/value1.jpg" alt="체계적인 교육과정 — 심리학 이론부터 상담 실무까지 단계적으로 학습하는 전문 교육" loading="lazy"><img src="images/value2.jpg" alt="상담 전문가 양성 — 지식, 태도, 윤리, 실무 역량을 균형 있게 갖춘 상담 전문가로 성장" loading="lazy"><img src="images/value3.jpg" alt="전문성과 윤리의 강화 — 상담 전문가의 책임과 윤리를 바탕으로 신뢰받는 상담 실무 역량 개발" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" id="program">
+  <div class="wrap prog">
+    <div>
+      <div class="slider">
+        <div class="slides" id="slides"></div>
+        <div class="sbar"><button id="prev" aria-label="이전 사진">←</button><span class="count" id="count">1 / 3</span><button id="next" aria-label="다음 사진">→</button></div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div>
+      <div class="label">2026 하반기</div>
+      <h2>마음성장 프로그램<span class="new">NEW</span></h2>
+      <p class="lead">4학기 32주 과정으로, 매주 월·수·금 오전 또는 저녁반 중 원하는 시간에 참여할 수 있습니다.</p>
+      <ul class="terms"><li>오전반 10:30–12:00 · 저녁반 19:30–21:00 (1회 1시간 30분)</li><li>학기별 출석률 80% 이상 시 다음 학기 진급</li><li>프로그램 종료 후 개인정보 즉시 파기</li></ul>
+      <div class="file"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#ff6b4a"/><path d="M26 2v10h10" fill="#ffb19f"/><text x="20" y="36" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">PDF</text></svg><div><b>프로그램 안내서.pdf</b><small>안내 자료 파일 자리</small></div></div>
+      <div class="actions"><button class="btn" data-open>신청하기</button><a class="btn ghost" href="#program">공지사항 보기</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#top"><img src="images/logo_w.png" alt="한국심리교육협회" width="900" height="291" style="height:56px;width:auto"></a><p style="max-width:40ch">나를 이해하는 교육으로 모두의 성장을 돕습니다.</p></div>
+      <div><h3>바로가기</h3><ul><li><a href="#about">기관소개</a></li><li><a href="#business">비즈니스</a></li><li><a href="#people">연구진</a></li><li><a href="#gallery">갤러리</a></li></ul></div>
+      <div><h3>서비스</h3><ul><li><a href="#business">성향 분석 및 교육</a></li><li><a href="#business">자격 과정</a></li><li><a href="#business">기업 컨설팅</a></li><li><a href="#program" data-open>온라인 문의</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 한국심리교육협회. All rights reserved. · 기관명·인물·수치·문구는 예시입니다.</span><span><a href="#top">이용약관</a> · <a href="#top">개인정보처리방침</a></span></div>
+  </div>
+</footer>
+
+<div class="modal" id="pmodal" role="dialog" aria-modal="true" aria-labelledby="pName">
+  <div class="sheet psheet">
+    <button class="x" data-pclose aria-label="닫기">×</button>
+    <div class="pgrid">
+      <div class="pphoto" id="pPhoto"></div>
+      <div>
+        <span class="role" id="pRole"></span>
+        <h3 id="pName" style="font-size:28px;margin:2px 0 4px"></h3>
+        <p class="preg" id="pReg"></p>
+        <h4>전문 분야</h4><p id="pField"></p>
+        <h4>경력</h4><ul id="pCareer"></ul>
+        <h4>자기소개</h4><p id="pIntro"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <button class="x" id="close" aria-label="닫기">×</button>
+    <div id="formView">
+      <h3 id="mTitle" style="font-size:24px">마음성장 프로그램 신청서</h3>
+      <div class="info"><p>· 4학기 32주 과정 (월·수·금)</p><p>· 오전 10:30–12:00 / 저녁 19:30–21:00 중 선택</p><p>· 학기별 출석률 80% 이상 시 진급</p></div>
+      <form id="form" novalidate>
+        <div class="f"><label for="nm">이름</label><input type="text" id="nm" autocomplete="name"></div>
+        <div class="f"><label for="ag">나이</label><input type="number" id="ag" inputmode="numeric" min="1"></div>
+        <div class="f"><label for="ad">주소 (동까지)</label><input type="text" id="ad" placeholder="예: 서울시 마포구 합정동"></div>
+        <div class="f"><label>희망 시간 (복수 선택 가능)</label><div class="slots" id="slots"></div></div>
+        <div class="f"><label for="ph">연락처</label><input type="tel" id="ph" inputmode="tel" placeholder="010-0000-0000"></div>
+        <label class="chk" style="margin-bottom:6px"><input type="checkbox" id="agree"> 개인정보 수집·이용에 동의합니다 (필수)</label>
+        <div class="err" id="err" aria-live="polite"></div>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">신청서 제출</button>
+      </form>
+    </div>
+    <div class="done" id="doneView" hidden><h3 style="font-size:24px">신청서가 작성되었습니다</h3><p class="lead" style="margin:10px auto 20px">실제 접수 기능은 연결되지 않은 예시 화면입니다.</p><button class="btn" id="again">닫기</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* 일러스트 장면 생성 */
+const scene=(a,b,c,k)=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="${a}"/><circle cx="${220-k*30}" cy="${90+k*20}" r="60" fill="${b}" opacity=".8"/><path d="M0 300 Q150 ${230+k*15} 300 290 V400 H0Z" fill="${c}"/><g fill="#0b2a35"><circle cx="120" cy="250" r="16"/><rect x="104" y="268" width="32" height="70" rx="14"/><circle cx="185" cy="262" r="13"/><rect x="172" y="277" width="26" height="60" rx="12"/></g></svg>`;
+const wide=(a,b,c,k)=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${a}"/><circle cx="${80+k*70}" cy="90" r="55" fill="${b}" opacity=".85"/><path d="M0 220 Q200 ${160+k*12} 400 210 V300 H0Z" fill="${c}"/><g fill="#0b2a35">${[0,1,2,3].slice(0,k+1).map(i=>`<circle cx="${150+i*40}" cy="190" r="12"/><rect x="${138+i*40}" y="204" width="24" height="50" rx="10"/>`).join('')}</g></svg>`;
+const pal=[["#cfe5e2","#ff6b4a","#2a6b7b"],["#ffe1d8","#0e3a4a","#3f8796"],["#dfe9f2","#ffb19f","#1d5566"],["#e6efe0","#ff6b4a","#2f6f5f"]];
+
+const biz=[
+ {tag:"B2B · B2G",t:"기관 단체 교육",d:"대학·기업·지자체의 목적에 맞춘 맞춤형 교육 프로그램을 설계하고 운영합니다.",h:["#대학연계","#기업연수","#지자체"],ic:'<rect x="6" y="14" width="24" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M12 14V9h12v5" stroke="#fff" stroke-width="2.5" fill="none"/>'},
+ {tag:"B2C → B2B",t:"민간 자격 · 강사 과정",d:"자기이해 전문가 자격 과정을 운영하고, 수료자에게 파트너 강사로 활동할 기회를 드립니다.",h:["#자격증","#강사양성","#파트너"],ic:'<circle cx="18" cy="14" r="7" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M13 20l-3 10 8-4 8 4-3-10" stroke="#fff" stroke-width="2.5" fill="none"/>'},
+ {tag:"CONTENTS",t:"검사지 · 교구 개발",d:"자체 개발한 검사지와 워크숍 키트를 디지털 라이선스 방식으로 보급합니다.",h:["#검사지","#워크숍키트","#라이선스"],ic:'<rect x="9" y="6" width="18" height="24" rx="2" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M13 13h10M13 18h10M13 23h6" stroke="#fff" stroke-width="2.5"/>'}
+];
+
+/* ===== 연구진: 구글폼 → 구글 시트 '공개용' 탭 ===== */
+/* 시트를 [파일 → 공유 → 웹에 게시 → 공개용 탭 · CSV]로 게시한 주소를 아래에 넣으면 실제 응답을 불러옵니다. */
+const SHEET_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQGLkkb-shOgg4368_2unsbM2JgOx3rvcuvyrloACdGvjRaTq5SviXRXteV8HL-B8YwqaFF-Nea5ajH/pub?gid=1974628701&single=true&output=csv';
+const SAMPLE=[
+ {name:"김하늘",role:"협회장",region:"서울",field:"개인상담, 부부·가족상담",career:"2015.1-2016.3 | OO상담센터 상담사\n2016.4-2020.12 | OO대학교 학생상담센터\n現 한국심리교육협회 협회장",intro:"내담자의 이야기를 끝까지 듣는 것에서 상담이 시작된다고 믿습니다.",photo:"images/person1.jpg"},
+ {name:"박서윤",role:"교육이사",region:"경기",field:"집단상담, 슈퍼비전",career:"前 OO청소년상담복지센터 팀장\n前 OO구 정신건강복지센터 자문위원\n現 OO 강사",intro:"함께 배우며 성장하는 상담 공동체를 만들어 가고 있습니다.",photo:"images/person2.jpg"},
+ {name:"이도현",role:"연구위원",region:"부산",field:"심리검사, 교재 개발",career:"2012.3-2018.2 | OO연구소 연구원\n現 한국심리교육협회 연구위원",intro:"현장에서 바로 쓰이는 교육 자료를 연구합니다.",photo:"images/person3.jpg"}
+];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
+/* 드라이브 링크(open?id=… / file/d/…)를 화면에 보이는 이미지 주소로 바꿈 */
+function drive(u){const m=String(u||'').match(/(?:id=|\/d\/)([\w-]{20,})/);return m?`https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`:String(u||'').trim()}
+function fromRows(rows){const h=rows.shift().map(x=>x.trim());const col=k=>h.findIndex(x=>x.includes(k));
+ const c={region:col('지역'),role:col('직책'),name:col('이름'),field:col('전문'),career:col('경력'),intro:col('자기소개'),photo:col('이미지')};
+ return rows.filter(r=>c.name>-1&&(r[c.name]||'').trim()).map(r=>({region:r[c.region]||'',role:r[c.role]||'',name:r[c.name].trim(),field:r[c.field]||'',career:r[c.career]||'',intro:r[c.intro]||'',photo:drive(r[c.photo])}))}
+let people=SAMPLE;
+const pT=$('#pplTrack'),qI=$('#q'),rS=$('#reg'),pm=$('#pmodal');
+const initial=n=>esc(n.slice(-2));
+const pic=p=>p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)} 사진" loading="lazy" referrerpolicy="no-referrer">`:`<div class="ph">${initial(p.name)}</div>`;
+function list(){const q=qI.value.trim().replace(/\s/g,''),r=rS.value;return people.filter(p=>(!q||p.name.replace(/\s/g,'').includes(q))&&(!r||p.region===r))}
+function render(){const L=list();
+ pT.innerHTML=L.length?L.map(p=>`<button type="button" class="card person" data-i="${people.indexOf(p)}"><div class="photo">${pic(p)}</div><div><span class="role">${esc(p.role)}${p.region?' · '+esc(p.region):''}</span><h3>${esc(p.name)}</h3></div><p>${esc(String(p.field).split(/\n/)[0])}</p></button>`).join(''):`<div class="empty">'${esc(qI.value)}' 이름의 연구진이 없습니다.</div>`;
+ $('#pmeta').textContent=qI.value||rS.value?`검색 결과 ${L.length}명`:`전체 ${people.length}명 · 카드를 누르면 프로필이 열립니다`;
+ return L}
+function openP(p){$('#pPhoto').innerHTML=pic(p);$('#pRole').textContent=p.role;$('#pName').textContent=p.name;$('#pReg').textContent=p.region?p.region+' 지역':'';$('#pField').textContent=p.field;$('#pIntro').textContent=p.intro;
+ $('#pCareer').innerHTML=String(p.career).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
+ pm.classList.add('open');document.body.style.overflow='hidden';pm.querySelector('.x').focus()}
+function closeP(){pm.classList.remove('open');document.body.style.overflow=''}
+function fillRegions(){const R=[...new Set(people.map(p=>p.region).filter(Boolean))].sort();rS.innerHTML='<option value="">전체 지역</option>'+R.map(x=>`<option>${esc(x)}</option>`).join('')}
+pT.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openP(people[+b.dataset.i])});
+qI.addEventListener('input',render);rS.addEventListener('change',render);
+qI.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const L=render();if(L.length===1)openP(L[0])}});
+pm.addEventListener('click',e=>{if(e.target===pm||e.target.closest('[data-pclose]'))closeP()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pm.classList.contains('open'))closeP()});
+fillRegions();render();
+if(SHEET_CSV){$('#pmeta').textContent='연구진 정보를 불러오는 중…';fetch(SHEET_CSV).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const d=fromRows(parseCSV(t));if(d.length){people=d;fillRegions()}render()}).catch(()=>{render();$('#pmeta').textContent='연구진 정보를 불러오지 못해 예시를 보여드립니다.'})}
+
+const goals=["대학·지자체 협력으로 청소년의 정체성 형성을 지원합니다","전국 단위 자기이해 전문가를 꾸준히 양성합니다","데이터 기반 분석 도구를 고도화합니다","지역 거점 파트너 센터를 넓혀 갑니다","교구 물류와 보급 과정을 자동화합니다"];
+
+/* 캐러셀 화살표 */
+document.querySelectorAll('.arrows').forEach(a=>{const t=document.getElementById(a.dataset.for);const [p,n]=a.querySelectorAll('button');const step=()=>t.firstElementChild.offsetWidth+18;p.onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});n.onclick=()=>t.scrollBy({left:step(),behavior:'smooth'})});
+
+/* 프로그램 슬라이더 */
+const sl=$('#slides'),th=$('#thumbs');
+const shots=['about3','about2','about1'];const n=shots.length;
+sl.innerHTML=shots.map(f=>`<div><img src="images/${f}.jpg" alt="" loading="lazy"></div>`).join('');
+th.innerHTML=shots.map((f,i)=>`<button aria-label="${i+1}번 사진"><img src="images/${f}.jpg" alt="" loading="lazy"></button>`).join('');
+let cur=0;
+const go=i=>{cur=(i+n)%n;sl.scrollTo({left:sl.clientWidth*cur,behavior:'smooth'})};
+const mark=()=>{$('#count').textContent=`${cur+1} / ${n}`;th.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===cur))};
+sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==cur){cur=i}mark()},{passive:true});
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+th.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>go(i));mark();
+document.addEventListener('keydown',e=>{if($('#modal').classList.contains('open'))return;if(!e.target.closest||e.target.closest('input'))return;});
+
+/* 인트로 화면 · 헤더 스크롤 */
+setTimeout(()=>$('#splash').classList.add('hide'),1300);
+const hdr=$('#hdr');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>window.innerHeight*0.6||menu.classList.contains('open'));
+addEventListener('scroll',onScroll,{passive:true});
+
+/* 모바일 메뉴 */
+const menu=$('#menu'),bg=$('#burger');
+bg.onclick=()=>{const o=menu.classList.toggle('open');bg.setAttribute('aria-expanded',o);onScroll()};
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');bg.setAttribute('aria-expanded',false);onScroll()});
+onScroll();
+
+/* 신청 팝업 */
+const days=["월","수","금"],times=["오전","저녁"];
+$('#slots').innerHTML=days.flatMap(d=>times.map(t=>`<label class="chk"><input type="checkbox" name="slot" value="${d} ${t}"> ${d} ${t}</label>`)).join('');
+const modal=$('#modal');
+const open=e=>{e&&e.preventDefault();modal.classList.add('open');$('#formView').hidden=false;$('#doneView').hidden=true;document.body.style.overflow='hidden';setTimeout(()=>$('#nm').focus(),50)};
+const close=()=>{modal.classList.remove('open');document.body.style.overflow=''};
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',open));
+$('#close').onclick=close;$('#again').onclick=close;
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const need=[['#nm','이름'],['#ag','나이'],['#ad','주소'],['#ph','연락처']].find(([s])=>!$(s).value.trim());
+  const err=$('#err');
+  if(need){err.textContent=`${need[1]}을(를) 입력해 주세요.`;$(need[0]).focus();return}
+  if(!document.querySelector('input[name=slot]:checked')){err.textContent='희망 시간을 하나 이상 선택해 주세요.';return}
+  if(!$('#agree').checked){err.textContent='개인정보 수집·이용 동의가 필요합니다.';return}
+  err.textContent='';e.target.reset();$('#formView').hidden=true;$('#doneView').hidden=false;
+});
+}
+</script>
+</body>
+</html>
