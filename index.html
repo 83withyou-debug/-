@@ -59,7 +59,7 @@ header.solid .lw{display:none}header.solid .lc{display:block}
 /* hero */
 .hero{color:#fff;position:relative;overflow:hidden;display:block;background:#0f2340}
 .hero .bg{display:block;width:100%;height:auto;animation:zoom 14s ease-out both}
-.hero::after{display:none;content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,20,26,.55) 0%,rgba(5,20,26,.35) 45%,rgba(5,20,26,.7) 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22%;background:linear-gradient(180deg,rgba(15,35,64,0) 0%,rgba(15,35,64,.55) 55%,#0f2340 100%);pointer-events:none}
 @keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;position:relative;z-index:1;width:100%;padding-top:64px;text-align:center;justify-items:center}
 .hero h1{font-size:clamp(40px,7.5vw,84px);letter-spacing:-.02em;animation:rise .9s .9s ease both;text-shadow:0 4px 30px rgba(0,0,0,.35)}
@@ -221,11 +221,14 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
 .clist li em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--acc);padding:2px 8px;border-radius:99px;margin-left:auto;white-space:nowrap}
 .clist li small{color:var(--mute);font-size:12px;margin-left:auto;text-align:right}
 .clist .none{background:none;justify-content:center;color:var(--mute);grid-column:1/-1}
-.brand{background:var(--deep);color:#fff;text-align:center;padding:clamp(64px,10vw,120px) max(5vw,16px)}
+.brand{background:#0f2340;color:#fff;text-align:center;padding:clamp(48px,8vw,104px) max(5vw,20px) clamp(56px,9vw,112px)}
 .brand .label{color:#5fd6c8;letter-spacing:.08em}
 .brand h2{font-size:clamp(28px,4.6vw,48px);line-height:1.3;margin:6px 0 18px}
 .brand p{margin:0 auto;max-width:44ch;color:#c9d6e3;font-size:clamp(16px,2vw,19px)}
-.brand .brand-sub{margin-top:26px;display:inline-block;padding:10px 22px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;font-weight:500}
+.brand .vals{list-style:none;margin:30px auto 0;padding:26px 0 0;max-width:640px;border-top:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.brand .vals li{display:grid;gap:4px}.brand .vals b{font:700 clamp(15px,1.8vw,18px) "IBM Plex Sans KR";color:#fff}.brand .vals span{font-size:clamp(12px,1.4vw,14px);color:#9fb3c8;line-height:1.45}
+.brand .vals li+li{border-left:1px solid rgba(255,255,255,.14)}
+@media(max-width:600px){.brand h2{font-size:27px}.brand p{font-size:15.5px}.brand .vals{gap:6px}.brand .vals li{padding:0 4px}}
 .why{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
 .why li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
 .why b{font:700 15px "IBM Plex Sans KR";color:var(--acc)}.why h3{margin:8px 0}.why p{margin:0;color:var(--mute);font-size:15px}
@@ -328,7 +331,7 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
     <div class="label">KPEA BRAND MESSAGE</div>
     <h2>AI가 세상을 바꾸는 시대,<br>사람의 가치를 높이는 교육.</h2>
     <p>기술이 발전할수록 사람을 이해하는 힘은 더욱 중요해집니다.</p>
-    <p class="brand-sub">전문성을 배우고, 사람을 이해하고, 미래를 준비합니다.</p>
+    <ul class="vals"><li><b>배우는 사람</b><span>전문 지식과<br>역량을 갖춥니다</span></li><li><b>가르치는 사람</b><span>전문강사로<br>지식을 나눕니다</span></li><li><b>도움을 주는 사람</b><span>다른 사람의<br>성장을 돕습니다</span></li></ul>
   </div>
 </section>
 
@@ -426,12 +429,6 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
         <ol class="path"><li>전문가 양성</li><li>전문강사 육성</li><li>강연 및 교육활동</li><li>지속적인 역량개발</li></ol>
       </div>
     </div>
-    <h3 class="trio-t">협회가 드리는 세 가지 가치</h3>
-    <ul class="trio">
-      <li><b>배우는 사람</b><p>전문적인 지식과 역량을 갖춥니다.</p></li>
-      <li><b>가르치는 사람</b><p>전문강사로 성장하고 지식을 나눕니다.</p></li>
-      <li><b>도움을 주는 사람</b><p>상담과 교육을 통해 다른 사람의 성장을 지원합니다.</p></li>
-    </ul>
   </div>
 </section>
 
