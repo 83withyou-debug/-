@@ -334,6 +334,31 @@ h2{font-weight:800}
 .role{color:#2f7a70}
 .stats b{color:var(--deep)}
 footer{background:#161f47!important}
+
+/* ===== 첫 화면 웹 글자 ===== */
+.hero-copy{position:absolute;left:max(4vw,16px);top:15.5%;z-index:2;color:#fff}
+.hero-copy .en,.hero-copy h1{white-space:nowrap}.hero-copy .m{display:none}
+.hero-copy .bar{display:block;width:6.2vw;max-width:110px;height:clamp(3px,.35vw,6px);background:#2fd3c3;margin-bottom:clamp(14px,2.6vw,40px);animation:rise .8s .9s ease both}
+.hero-copy .en{margin:0 0 clamp(12px,2.2vw,34px);font-size:clamp(11px,1.4vw,21px);font-weight:500;letter-spacing:.06em;animation:rise .8s 1s ease both}
+.hero-copy h1{font-size:clamp(26px,4.15vw,70px);font-weight:800;line-height:1.3;letter-spacing:-.03em;text-wrap:initial;text-shadow:0 2px 18px rgba(0,0,0,.25);animation:rise .8s 1.1s ease both}
+.hero-copy .hl{color:#ffe14d}
+.hero-copy .chips{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;align-items:center;margin:clamp(14px,2.6vw,40px) 0 0;padding:.5em 1.4em;border:2px solid rgba(255,255,255,.9);border-radius:999px;font-size:clamp(11px,1.4vw,21px);font-weight:600;animation:rise .8s 1.25s ease both}
+.hero-copy .chips span:not(:last-child)::after{content:"·";margin:0 .7em;opacity:.85}
+.hero-copy .chips span{flex:none}
+.hero-copy p{max-width:none;color:#fff}
+@media(max-width:760px){
+ .hero{min-height:min(620px,92svh);padding-top:64px;display:flex;align-items:flex-end;background:#1f2c66}
+ .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% center}
+ .hero::after{top:0;height:auto;background:linear-gradient(180deg,rgba(31,44,102,.15) 0%,rgba(31,44,102,.55) 40%,rgba(31,44,102,.92) 72%,#1f2c66 100%)!important}
+ .hero-copy{position:relative;left:auto;top:auto;right:auto;padding:0 20px 36px}
+ .hero-copy .bar{width:44px;height:4px;margin-bottom:16px}
+ .hero-copy .en{font-size:10.5px;letter-spacing:.03em;margin-bottom:12px}
+ .hero-copy .m{display:inline}
+ .hero-copy h1{font-size:clamp(27px,7.6vw,34px)}
+ .hero-copy .chips{display:flex;flex-wrap:wrap;white-space:normal;border:0;padding:0;margin-top:16px;font-size:13.5px;font-weight:500;color:#d7deef;row-gap:4px}
+ .hero-copy .chips span:not(:last-child)::after{margin:0 .45em}
+ .hero-copy .chips span{white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -355,11 +380,12 @@ footer{background:#161f47!important}
 </header>
 
 <section class="hero" id="top">
-  <img class="bg" src="images/hero.jpg?v=3" alt="강의실에서 강의하는 교육 현장" width="1672" height="941">
-  <div class="sr-only">
-    <div class="label">KOREA PSYCHOLOGY EDUCATION ASSOCIATION</div>
-    <h1>한국심리교육협회 — 전문성을 배우고, 역량을 키우고, 가치를 나누다.</h1>
-    <p>전문가 양성 · 전문강사 육성 · 실무교육 · 강연 · 세미나 · 평생교육</p>
+  <img class="bg" src="images/hero_bg.jpg?v=1" alt="" width="1672" height="941">
+  <div class="hero-copy">
+    <span class="bar" aria-hidden="true"></span>
+    <p class="en">KOREA PSYCHOLOGY EDUCATION ASSOCIATION</p>
+    <h1><span class="hl">전문성</span>을 배우고,<br><span class="hl">역량</span>을 키우고,<br class="m"> <span class="hl">가치</span>를 나누다.</h1>
+    <p class="chips"><span>전문가 양성</span><span>전문강사 육성</span><span>실무교육</span><span>강연</span><span>세미나</span><span>평생교육</span></p>
   </div>
 </section>
 
