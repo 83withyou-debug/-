@@ -344,7 +344,7 @@ footer{background:#161f47!important}
 .hero-copy .hl{color:#ffe14d}
 .hero-copy .chips{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;align-items:center;margin:clamp(14px,2.6vw,40px) 0 0;padding:.5em 1.4em;border:2px solid rgba(255,255,255,.9);border-radius:999px;font-size:clamp(11px,1.4vw,21px);font-weight:600;animation:rise .8s 1.25s ease both}
 .hero-copy .chips span:not(:last-child)::after{content:"·";margin:0 .7em;opacity:.85}
-.hero-copy .chips span{flex:none}
+.hero-copy .chips span{flex:none}.hero-copy .chips .brk{display:none}
 .hero-copy p{max-width:none;color:#fff}
 @media(max-width:760px){
  .hero{min-height:min(620px,92svh);padding-top:64px;display:flex;align-items:flex-end;background:#1f2c66}
@@ -358,6 +358,8 @@ footer{background:#161f47!important}
  .hero-copy .chips{display:flex;flex-wrap:wrap;white-space:normal;border:0;padding:0;margin-top:16px;font-size:13.5px;font-weight:500;color:#d7deef;row-gap:4px}
  .hero-copy .chips span:not(:last-child)::after{margin:0 .45em}
  .hero-copy .chips span{white-space:nowrap}
+ .hero-copy .chips .brk{display:block;flex-basis:100%;height:0}
+ .hero-copy .chips span:nth-of-type(3)::after{content:none}
 }
 
 /* 글자 없는 사진 위 왼쪽 네이비 그라데이션 */
@@ -390,7 +392,7 @@ footer{background:#161f47!important}
     <span class="bar" aria-hidden="true"></span>
     <p class="en">KOREA PSYCHOLOGY EDUCATION ASSOCIATION</p>
     <h1><span class="hl">전문성</span>을 배우고,<br><span class="hl">역량</span>을 키우고,<br class="m"> <span class="hl">가치</span>를 나누다.</h1>
-    <p class="chips"><span>전문가 양성</span><span>전문강사 육성</span><span>실무교육</span><span>강연</span><span>세미나</span><span>평생교육</span></p>
+    <p class="chips"><span>전문가 양성</span><span>전문강사 육성</span><span>실무교육</span><i class="brk" aria-hidden="true"></i><span>강연</span><span>세미나</span><span>평생교육</span></p>
   </div>
 </section>
 
