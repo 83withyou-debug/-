@@ -133,12 +133,12 @@ header{background:#fff;color:var(--ink);border-color:var(--line)}header .lw{disp
 .new{display:inline-block;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
 .slider{position:relative;border-radius:20px;overflow:hidden;background:#fff;max-width:440px;margin-inline:auto}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}
-.slides>div{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:488/768;background:#fff}.slides svg{width:100%;height:100%;display:block}
+.slides>div{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1241/1754;background:#fff}.slides svg{width:100%;height:100%;display:block}
 .sbar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:10px;gap:8px}
 .sbar button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:18px;cursor:pointer}
 .count{background:rgba(0,0,0,.45);color:#fff;font-size:14px;padding:4px 12px;border-radius:99px}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px auto 0;max-width:440px}
-.thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:488/768;background:none}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:1241/1754;background:none}
 .thumbs button.on{border-color:var(--acc)}.thumbs svg{width:100%;height:100%;display:block}
 .file{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:20px 0;background:var(--card)}
 .file b{display:block}.file small{color:var(--mute)}
@@ -160,7 +160,7 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
 .info p{margin:0 0 4px}
 .f{display:grid;gap:6px;margin-bottom:14px}.f label{font-weight:500;font-size:15px}
 .f input[type=text],.f input[type=tel],.f input[type=number]{font:16px "Noto Sans KR";padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:inherit;min-height:44px}
-.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slots{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px}
 .chk input{width:18px;height:18px;accent-color:var(--acc)}
 .err{color:#d93d1f;font-size:14px;min-height:20px}
@@ -325,8 +325,8 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
 
 <div class="promo-wrap" id="promoWrap">
   <button type="button" class="promo" data-brochure>
-    <img src="images/about3.jpg" alt="" class="promo-th">
-    <span class="promo-tx"><span><em class="new-b">NEW</em><b>2026 하반기 마음성장 프로그램</b></span><small>교육 과정 및 안내서를 확인해보세요.</small></span>
+    <img src="images/brochure/p01.jpg" alt="" class="promo-th">
+    <span class="promo-tx"><span><em class="new-b">NEW</em><b>2026 라이프 리프레이밍</b></span><small>교육 과정 및 안내서를 확인해보세요.</small></span>
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
   </button>
   <button type="button" class="promo-x" id="promoX" aria-label="배너 닫기">×</button>
@@ -466,11 +466,11 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
       <div class="thumbs" id="thumbs"></div>
     </div>
     <div>
-      <div class="label">2026 하반기</div>
-      <h2>마음성장 프로그램<span class="new">NEW</span></h2>
-      <p class="lead">4학기 32주 과정으로, 매주 월·수·금 오전 또는 저녁반 중 원하는 시간에 참여할 수 있습니다.</p>
-      <ul class="terms"><li>오전반 10:30–12:00 · 저녁반 19:30–21:00 (1회 1시간 30분)</li><li>학기별 출석률 80% 이상 시 다음 학기 진급</li><li>프로그램 종료 후 개인정보 즉시 파기</li></ul>
-      <div class="file"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#ff6b4a"/><path d="M26 2v10h10" fill="#ffb19f"/><text x="20" y="36" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">PDF</text></svg><div><b>프로그램 안내서.pdf</b><small>안내 자료 파일 자리</small></div></div>
+      <div class="label">2026 / LIFE TRANSITION</div>
+      <h2>라이프 리프레이밍<span class="new">NEW</span></h2>
+      <p class="lead">인생의 깊이가 더해질수록, 삶을 바라보는 관점도 새로워져야 합니다. 라이프 리프레이밍은 신학과 인문학의 지혜를 통해 삶을 새롭게 이해하고, 앞으로의 인생을 더욱 의미 있게 설계하는 과정입니다.</p>
+      <ul class="terms"><li>정규 과정 16주 × 4학기(총 64주) · 32주 집중 과정</li><li>강의, 읽기, 토론, 실천 과제가 함께하는 참여형 학습</li><li>신앙과 삶의 성장을 원하는 누구나 (연령 제한 없음)</li><li>과정 종료 후 수료증 발급</li></ul>
+      <a class="file" href="images/brochure/LIFE_REFRAMING.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#2f7a70"/><path d="M26 2v10h10" fill="#9fd1c9"/><text x="20" y="36" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">PDF</text></svg><div><b>라이프 리프레이밍 안내서.pdf</b><small>17.9 MB · 눌러서 열기</small></div></a>
       <div class="actions"><button class="btn" data-open>신청하기</button><button class="btn ghost" type="button" data-brochure>안내서 보기</button></div>
     </div>
   </div>
@@ -523,15 +523,15 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
     <button class="x" data-bclose aria-label="닫기">×</button>
     <div class="bbody">
       <em class="new-b">NEW</em>
-      <h3 id="bTitle">2026 하반기 마음성장 프로그램</h3>
-      <p class="bdesc">한국심리교육협회의 2026년 하반기 마음성장 교육 과정 및 안내 소식입니다.</p>
+      <h3 id="bTitle">2026 라이프 리프레이밍</h3>
+      <p class="bdesc">신학과 인문학의 깊이 있는 통찰을 바탕으로 지금까지의 삶을 성찰하고, 앞으로의 삶을 주체적으로 설계하도록 돕는 배움의 과정입니다.</p>
       <div class="bro">
         <div class="bro-track" id="broTrack"></div>
         <button class="bro-nav prev" id="broPrev" aria-label="이전 페이지"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="bro-nav next" id="broNext" aria-label="다음 페이지"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
       <div class="dots" id="broDots"></div>
-      <a class="pdf" id="broPdf" hidden target="_blank" rel="noopener"><span class="pdf-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span><b>마음성장 프로그램 안내서 PDF</b><small id="broPdfMeta">PDF</small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+      <a class="pdf" id="broPdf" hidden target="_blank" rel="noopener"><span class="pdf-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span><b>라이프 리프레이밍 안내서 PDF</b><small id="broPdfMeta">PDF</small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
       <h4 class="bthumbs-t">관련 이미지 <span id="broCount"></span></h4>
       <div class="bthumbs" id="broThumbs"></div>
     </div>
@@ -543,13 +543,13 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
   <div class="sheet">
     <button class="x" id="close" aria-label="닫기">×</button>
     <div id="formView">
-      <h3 id="mTitle" style="font-size:24px">마음성장 프로그램 신청서</h3>
-      <div class="info"><p>· 4학기 32주 과정 (월·수·금)</p><p>· 오전 10:30–12:00 / 저녁 19:30–21:00 중 선택</p><p>· 학기별 출석률 80% 이상 시 진급</p></div>
+      <h3 id="mTitle" style="font-size:24px">라이프 리프레이밍 신청서</h3>
+      <div class="info"><p>· 정규 과정 16주 × 4학기(총 64주) 또는 32주 집중 과정</p><p>· 강의, 읽기, 토론, 실천 과제가 함께하는 참여형 학습</p><p>· 과정 종료 후 수료증 발급</p></div>
       <form id="form" novalidate>
         <div class="f"><label for="nm">이름</label><input type="text" id="nm" autocomplete="name"></div>
         <div class="f"><label for="ag">나이</label><input type="number" id="ag" inputmode="numeric" min="1"></div>
         <div class="f"><label for="ad">주소 (동까지)</label><input type="text" id="ad" placeholder="예: 서울시 마포구 합정동"></div>
-        <div class="f"><label>희망 시간 (복수 선택 가능)</label><div class="slots" id="slots"></div></div>
+        <div class="f"><label>희망 과정</label><div class="slots" id="slots"></div></div>
         <div class="f"><label for="ph">연락처</label><input type="tel" id="ph" inputmode="tel" placeholder="010-0000-0000"></div>
         <label class="chk" style="margin-bottom:6px"><input type="checkbox" id="agree"> 개인정보 수집·이용에 동의합니다 (필수)</label>
         <div class="err" id="err" aria-live="polite"></div>
@@ -627,9 +627,9 @@ document.querySelectorAll('.arrows').forEach(a=>{const t=document.getElementById
 
 /* 프로그램 슬라이더 */
 const sl=$('#slides'),th=$('#thumbs');
-const shots=['about3','about2','about1'];const n=shots.length;
-sl.innerHTML=shots.map(f=>`<div><img src="images/${f}.jpg" alt="" loading="lazy"></div>`).join('');
-th.innerHTML=shots.map((f,i)=>`<button aria-label="${i+1}번 사진"><img src="images/${f}.jpg" alt="" loading="lazy"></button>`).join('');
+const shots=['p01','p02','p05'];const n=shots.length;
+sl.innerHTML=shots.map(f=>`<div><img src="images/brochure/${f}.jpg" alt="" loading="lazy"></div>`).join('');
+th.innerHTML=shots.map((f,i)=>`<button aria-label="${i+1}번 사진"><img src="images/brochure/${f}.jpg" alt="" loading="lazy"></button>`).join('');
 let cur=0;
 const go=i=>{cur=(i+n)%n;sl.scrollTo({left:sl.clientWidth*cur,behavior:'smooth'})};
 const mark=()=>{$('#count').textContent=`${cur+1} / ${n}`;th.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===cur))};
@@ -673,16 +673,15 @@ menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open
 onScroll();
 
 /* 신청 팝업 */
-const days=["월","수","금"],times=["오전","저녁"];
-$('#slots').innerHTML=days.flatMap(d=>times.map(t=>`<label class="chk"><input type="checkbox" name="slot" value="${d} ${t}"> ${d} ${t}</label>`)).join('');
+$('#slots').innerHTML=["정규 과정 (16주 × 4학기)","32주 집중 과정"].map(t=>`<label class="chk"><input type="radio" name="slot" value="${t}"> ${t}</label>`).join('');
 const modal=$('#modal');
 const open=e=>{e&&e.preventDefault();modal.classList.add('open');$('#formView').hidden=false;$('#doneView').hidden=true;document.body.style.overflow='hidden';setTimeout(()=>$('#nm').focus(),50)};
 const close=()=>{modal.classList.remove('open');document.body.style.overflow=''};
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',open));
 /* ===== 프로그램 브로셔 (하단 시트) ===== */
 /* 브로셔 페이지 이미지와 안내서 PDF 주소를 여기서 바꾸면 됩니다 */
-const BROCHURE=['images/about3.jpg','images/about2.jpg','images/about1.jpg'];
-const BROCHURE_PDF={url:'',meta:''};
+const BROCHURE=Array.from({length:11},(_,i)=>`images/brochure/p${String(i+1).padStart(2,'0')}.jpg`);
+const BROCHURE_PDF={url:'images/brochure/LIFE_REFRAMING.pdf',meta:'LIFE_REFRAMING.pdf · 17.9 MB'};
 const bm=$('#bmodal'),bt=$('#broTrack'),bd=$('#broDots'),bth=$('#broThumbs');
 let bi=0;
 bt.innerHTML=BROCHURE.map((u,i)=>`<div><img src="${u}" alt="안내서 ${i+1}쪽" loading="lazy"></div>`).join('');
@@ -714,7 +713,7 @@ $('#form').addEventListener('submit',e=>{
   const need=[['#nm','이름'],['#ag','나이'],['#ad','주소'],['#ph','연락처']].find(([s])=>!$(s).value.trim());
   const err=$('#err');
   if(need){err.textContent=`${need[1]}을(를) 입력해 주세요.`;$(need[0]).focus();return}
-  if(!document.querySelector('input[name=slot]:checked')){err.textContent='희망 시간을 하나 이상 선택해 주세요.';return}
+  if(!document.querySelector('input[name=slot]:checked')){err.textContent='희망 과정을 선택해 주세요.';return}
   if(!$('#agree').checked){err.textContent='개인정보 수집·이용 동의가 필요합니다.';return}
   err.textContent='';e.target.reset();$('#formView').hidden=true;$('#doneView').hidden=false;
 });
