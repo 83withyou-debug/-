@@ -201,6 +201,25 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
 .psheet p{margin:0;white-space:pre-line}
 #pCareer{margin:0;padding-left:18px;display:grid;gap:4px}
 @media(max-width:700px){.pgrid{grid-template-columns:minmax(0,1fr)}.pphoto{max-width:260px}}
+.areas{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(24px,6vw,96px)}
+.areas li{display:grid;gap:8px;color:var(--ink)}.areas svg{color:var(--deep)}
+.areas h3{font-size:clamp(19px,2vw,22px);margin-top:6px}.areas p{margin:0;color:var(--mute)}
+@media(max-width:600px){.areas{grid-template-columns:minmax(0,1fr)}}
+.catalog{margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.cat-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cat-head h3{font-size:22px}.cat-head h3 span{color:var(--acc);font-size:16px;margin-left:6px}
+.cat-head input{flex:0 1 320px;font:16px "Noto Sans KR";min-height:46px;padding:0 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:inherit}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.tabs button{flex:none;min-height:42px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:500 15px "Noto Sans KR";cursor:pointer;white-space:nowrap}
+.tabs button small{color:var(--mute);margin-left:4px}
+.tabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}.tabs button[aria-selected=true] small{color:#bcd}
+.cat-meta{margin:8px 0 12px;color:var(--mute);font-size:14px}
+.clist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:8px}
+.clist li{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+.clist li i{font-style:normal;font-size:12px;color:var(--mute);min-width:20px}
+.clist li em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--acc);padding:2px 8px;border-radius:99px;margin-left:auto;white-space:nowrap}
+.clist li small{color:var(--mute);font-size:12px;margin-left:auto;text-align:right}
+.clist .none{background:none;justify-content:center;color:var(--mute);grid-column:1/-1}
 .sample{font-size:13px;color:var(--mute);text-align:center;padding:10px;background:var(--soft)}
 </style>
 </head>
@@ -217,7 +236,7 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
     </a>
     <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false">☰</button>
     <ul class="menu" id="menu">
-      <li><a href="#about">기관소개</a></li><li><a href="#business">비즈니스</a></li><li><a href="#people" data-search>연구진 검색</a></li><li><a href="#gallery">갤러리</a></li><li><a class="cta" href="#program">문의하기</a></li>
+      <li><a href="#about">기관소개</a></li><li><a href="#areas">사업영역</a></li><li><a href="#business">교육과정</a></li><li><a href="#people" data-search>연구진 검색</a></li><li><a href="#gallery">갤러리</a></li><li><a class="cta" href="#program">문의하기</a></li>
     </ul>
   </nav>
 </header>
@@ -244,6 +263,18 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
   </div>
 </section>
 
+<section class="band" id="areas">
+  <div class="wrap">
+    <div class="label">BUSINESS</div><h2>사업 영역</h2>
+    <ul class="areas">
+      <li><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg><h3>전문가 양성사업</h3><p>16개 분야 181개 교육과정</p></li>
+      <li><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 4 8a3 3 0 0 0 .5 5A3.5 3.5 0 0 0 9 18.5 3 3 0 0 0 12 20z"/><path d="M12 5a3 3 0 0 1 5.6-1.5A3 3 0 0 1 20 8a3 3 0 0 1-.5 5 3.5 3.5 0 0 1-4.5 5.5A3 3 0 0 1 12 20z"/><path d="M12 5v15"/></svg><h3>심리상담 전문사업</h3><p>전문상담 교육·실무 수련</p></li>
+      <li><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l4-4 4 4"/></svg><h3>전문강사 양성사업</h3><p>강의기법·강사 역량개발</p></li>
+      <li><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>일반인 공개교육사업</h3><p>강연·세미나·시민교양교육</p></li>
+    </ul>
+  </div>
+</section>
+
 <section class="band" id="gallery" style="padding-top:0">
   <div class="wrap gbanner">
     <img src="images/gallery.jpg" alt="GALLERY — 교육의 현장, 함께 성장하는 전문가들" width="2172" height="724">
@@ -256,6 +287,13 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
     <div class="head"><div><div class="label">PROGRAMS</div><h2>교육 과정</h2></div><div class="arrows" data-for="bizTrack"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
     <div class="track courses" id="bizTrack"><img src="images/course1.jpg" alt="기초 과정 — 상담의 기초와 심리학적 이해" loading="lazy"><img src="images/course2.jpg" alt="심화 과정 — 상담 실제와 사례 중심 역량 강화" loading="lazy"><img src="images/course3.jpg" alt="실습·슈퍼비전 — 실무 경험과 전문적 피드백" loading="lazy"><img src="images/course4.jpg" alt="전문가 자격과정 — 상담 전문가로서의 자격과 윤리 확립" loading="lazy"></div>
     <div class="swipe">← 좌우로 넘겨 보세요 →</div>
+    <div class="catalog" id="catalog">
+      <div class="cat-head"><h3>전체 교육과정 <span id="catTotal"></span></h3>
+        <label class="sr-only" for="cq">과정명 검색</label><input id="cq" type="search" placeholder="과정명 검색 (예: 미술, 코딩)" autocomplete="off"></div>
+      <div class="tabs" id="catTabs" role="tablist"></div>
+      <p class="cat-meta" id="catMeta" aria-live="polite"></p>
+      <ol class="clist" id="catList"></ol>
+    </div>
   </div>
 </section>
 
@@ -298,8 +336,8 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
   <div class="wrap">
     <div class="fgrid">
       <div><a class="logo" href="#top"><img src="images/logo_w.png" alt="한국심리교육협회" width="900" height="291" style="height:56px;width:auto"></a><p style="max-width:40ch">나를 이해하는 교육으로 모두의 성장을 돕습니다.</p></div>
-      <div><h3>바로가기</h3><ul><li><a href="#about">기관소개</a></li><li><a href="#business">비즈니스</a></li><li><a href="#people">연구진</a></li><li><a href="#gallery">갤러리</a></li></ul></div>
-      <div><h3>서비스</h3><ul><li><a href="#business">성향 분석 및 교육</a></li><li><a href="#business">자격 과정</a></li><li><a href="#business">기업 컨설팅</a></li><li><a href="#program" data-open>온라인 문의</a></li></ul></div>
+      <div><h3>바로가기</h3><ul><li><a href="#about">기관소개</a></li><li><a href="#business">교육과정</a></li><li><a href="#people">연구진</a></li><li><a href="#gallery">갤러리</a></li></ul></div>
+      <div><h3>사업 영역</h3><ul><li><a href="#areas">전문가 양성사업</a></li><li><a href="#areas">심리상담 전문사업</a></li><li><a href="#areas">전문강사 양성사업</a></li><li><a href="#areas">일반인 공개교육사업</a></li></ul></div>
     </div>
     <div class="copy"><span>© 2026 한국심리교육협회. All rights reserved. · 기관명·인물·수치·문구는 예시입니다.</span><span><a href="#top">이용약관</a> · <a href="#top">개인정보처리방침</a></span></div>
   </div>
@@ -433,6 +471,28 @@ sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidt
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
 th.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>go(i));mark();
 document.addEventListener('keydown',e=>{if($('#modal').classList.contains('open'))return;if(!e.target.closest||e.target.closest('input'))return;});
+
+
+/* ===== 전체 교육과정 (16개 분야) ===== */
+const CATS=[{"n":"심리전문가 과정","c":["심리상담사","색채심리상담사","노인심리상담사","아동심리상담사","청소년심리상담사","부부심리상담사","원예심리상담사","미술심리상담사","음악심리상담사","성심리상담사","외상심리상담사","명리심리상담사","위기심리상담사","인지행동심리상담사","가족심리상담사","놀이심리상담사","긍정심리상담사","병영심리상담사","역할극심리상담사","여성심리상담사","타로심리상담사","도형심리상담사","연애심리상담사","정서조절심리상담사","경계선지능상담사","디지털중독상담지도사","탐닉심리상담사","범죄심리분석사","경제심리학전문가"]},{"n":"노인전문가 과정","c":["노인미술지도사","노후생활전문가","노인두뇌훈련지도사","노인놀이지도사","노인돌봄생활지원사","병원동행매니저","노인문학활동지도사","노인체육건강지도사","웰다잉지도사"]},{"n":"반려동물 과정","c":["반려동물관리사","펫시터","반려동물아로마전문가","반려동물미용관리사","반려동물매개심리상담사","펫베이킹전문가","펫푸드전문가","반려동물장례지도사"]},{"n":"AI·디지털 과정","c":["AI활용교육전문가","컴퓨터활용전문가","스마트기기활용지도사","GPT활용지도사","스마트팜관리사","빅데이터전문가","전자책출판지도사","AI프롬프트엔지니어","AI데이터라벨러"]},{"n":"헬스케어 전문가 과정","c":["힐링명상지도사","필라테스강사","요가지도사","건강관리사","생활운동지도사","푸드힐링전문가","비건요리지도사","식생활교육전문가"]},{"n":"전문상담사 과정","c":["MBTI성격분석사","창업상권분석상담사","발달평가지도사","학교폭력예방상담사","진로적성상담사","청소년진로상담사","분노조절상담사","에니어그램분석사","사주풀이상담사","대인관계스트레스관리사","타로마스터","이혼상담사@2026-12-18"]},{"n":"방과후 취업 과정","c":["방과후지도사","아동요리지도사","방과후아동미술지도사","마술교육지도사","영어스토리텔링지도사","방과후돌봄교실지도사","코딩교육지도사","창의로봇지도사","초등영어지도사","창의과학교육지도사","초등중국어지도사","놀이체육지도사","한자교육지도사","풍선아트지도사","체험학습지도사","K-POP댄스지도사","3D프린터지도사","숲체험놀이지도사","3D펜아트전문가","레크리에이션지도사","보드게임지도사"]},{"n":"아동전문가 과정","c":["가베지도사","베이비플래너","특수아동지도사","언어발달지도사","인성지도사","아동경제교육지도사","자존감코칭전문가","동화구연지도사","손유희지도사","오감놀이지도사","영재교육지도사","몬테소리교육지도사","아동음악지도사","미술교육지도사"]},{"n":"공간 스타일링 과정","c":["정리수납전문가","공간정리전문가","원예인테리어전문가","생활풍수인테리어전문가@2026-12-04"]},{"n":"식음료 전문가 과정","c":["커피바리스타전문가","와인소믈리에","칵테일전문가","로스팅핸드드립마스터","라떼아트전문가","푸드스타일리스트","푸드플레이팅디자이너","K-푸드전문가","쇼콜라티에","카페디저트마스터","베이킹지도사"]},{"n":"뷰티 전문가 과정","c":["피부미용코디네이터","코스메틱전문가","이미지메이킹지도사","두피탈모케어전문지도사","네일아트강사","퍼스널컬러전문가","속눈썹토탈코디네이터"]},{"n":"식물 테라피 과정","c":["조향사","허브전문가","아로마전문가","약용식물관리사","플로리스트전문가","원예관리사"]},{"n":"학습진로코칭 과정","c":["자기주도학습지도사","학습전략설계사","논술교육지도사","독서지도사","부모교육지도사","창의학습지도사","메타인지교육지도사","토의토론교육지도사","창의수학지도사","난독증교육지도사","창의NIE지도사"]},{"n":"전문가 과정","c":["웃음교육지도사","캘리그라피지도사","문화재스토리텔링강사","한국사지도사","세계사지도사","문화복지사","자원봉사지도사","라이브커머스전문가","ESG컨설턴트","탄소중립교육지도사","귀농교육지도사","다문화학습관리사","한글교육지도사","웹소설작가"]},{"n":"공예지도사 과정","c":["비누디자인전문가","가죽공예지도사","캔들아트지도사","북아트지도사","클레이아트지도사"]},{"n":"핵심직무역량 과정","c":["안전교육지도사","스피치지도사","예절교육지도사","저작권관리사","병원코디네이터","사무행정전문가","마케팅기획전문가","리더십지도사","커뮤니케이션전문가","인사총무관리사","CS고객관리전문가","장애인식개선교육지도사","인권보호관리사"]}];
+const ct=$('#catTabs'),cl=$('#catList'),cq=$('#cq'),cm=$('#catMeta');
+let catSel=0;
+const totalC=CATS.reduce((a,c)=>a+c.c.length,0);
+$('#catTotal').textContent=`${CATS.length}개 분야 ${totalC}개`;
+const today=(()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()})();
+function cItem(raw,i,cat){const [name,date]=raw.split('@');let badge='';
+ if(date){const [y,m,d]=date.split('-').map(Number);badge=(y*10000+m*100+d)>today?`<em>${m}.${d} 오픈 예정</em>`:`<em>NEW</em>`}
+ return `<li><i>${i+1}</i><span>${esc(name)}</span>${badge}${cat?`<small>${esc(cat)}</small>`:''}</li>`}
+function catRender(){const q=cq.value.trim().replace(/\s/g,'').toLowerCase();
+ ct.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',!q&&i===catSel));
+ if(q){const R=[];CATS.forEach(c=>c.c.forEach(x=>{if(x.split('@')[0].toLowerCase().includes(q))R.push([x,c.n])}));
+  cm.textContent=`'${cq.value.trim()}' 검색 결과 ${R.length}개`;
+  cl.innerHTML=R.length?R.map((r,i)=>cItem(r[0],i,r[1])).join(''):'<li class="none">검색된 과정이 없습니다.</li>';return}
+ const c=CATS[catSel];cm.textContent=`${c.n} · 총 ${c.c.length}개 과정`;cl.innerHTML=c.c.map((x,i)=>cItem(x,i)).join('')}
+ct.innerHTML=CATS.map((c,i)=>`<button type="button" role="tab" data-c="${i}">${esc(c.n.replace(/ 과정$/,''))}<small>${c.c.length}</small></button>`).join('');
+ct.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;catSel=+b.dataset.c;cq.value='';catRender()});
+cq.addEventListener('input',catRender);
+catRender();
 
 /* 인트로 화면 · 헤더 스크롤 */
 setTimeout(()=>$('#splash').classList.add('hide'),1300);
