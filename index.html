@@ -255,6 +255,41 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
 .trio b{font:700 19px "IBM Plex Sans KR"}.trio p{margin:8px 0 0;color:#c9d6e3;font-size:15px}
 @media(max-width:760px){.fgrid2,.trio{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.vs table{font-size:14px}.vs th,.vs td{padding:10px 8px}}
+.hero .scroll-hint{display:none}
+.promo{position:absolute;left:50%;bottom:clamp(20px,4vw,40px);transform:translateX(-50%);z-index:2;width:min(640px,calc(100% - 32px));display:flex;align-items:center;gap:16px;padding:14px 18px 14px 14px;border:0;border-radius:22px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 18px 40px -18px rgba(0,0,0,.5);color:var(--ink);text-align:left;cursor:pointer;font:inherit;animation:rise .8s 1.4s ease both}
+.promo:hover{background:#fff}
+.promo-th{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover}
+.promo-tx{flex:1;min-width:0;display:grid;gap:4px}.promo-tx>span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.promo-tx b{font-size:17px}.promo-tx small{color:var(--mute);font-size:14px}
+.promo>svg{flex:none;color:var(--mute)}
+.new-b{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#2f7a70;padding:3px 10px;border-radius:99px}
+@media(max-width:760px){.promo{position:relative;left:auto;bottom:auto;transform:none;margin:14px auto 6px;width:calc(100% - 24px);display:flex;background:#fff;border:1px solid var(--line)}}
+.bmodal{align-items:flex-end;padding:0;background:rgba(5,20,30,.55)}
+.bsheet{position:relative;width:min(760px,100%);max-height:92svh;display:flex;flex-direction:column;background:var(--bg);border-radius:26px 26px 0 0;animation:sheet .35s ease both}
+@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:10px auto 0}
+.bsheet .x{top:14px;right:14px}
+.bbody{overflow-y:auto;padding:18px clamp(18px,4vw,36px) 20px}
+.bbody h3{font-size:clamp(24px,4vw,32px);margin:12px 0 8px}
+.bdesc{margin:0 0 18px;color:var(--mute);font-size:16px}
+.bro{position:relative;border-radius:18px;overflow:hidden;background:var(--soft)}
+.bro-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.bro-track::-webkit-scrollbar{display:none}
+.bro-track>div{flex:0 0 100%;scroll-snap-align:start;display:grid;place-items:center;max-height:68svh}
+.bro-track img{width:100%;height:auto;max-height:68svh;object-fit:contain;display:block}
+.bro-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 6px 18px -8px rgba(0,0,0,.4);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.bro-nav.prev{left:10px}.bro-nav.next{right:10px}
+.dots{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}
+.dots button{width:9px;height:9px;padding:0;border:0;border-radius:9px;background:var(--line);cursor:pointer;transition:width .25s}
+.dots button.on{width:30px;background:#2f7a70}
+.pdf{display:flex;align-items:center;gap:16px;margin:18px 0 6px;padding:16px 18px;border:1.5px solid var(--line);border-radius:18px;text-decoration:none;color:var(--ink)}
+.pdf span:nth-child(2){flex:1;min-width:0}.pdf b{display:block;font-size:17px}.pdf small{color:var(--mute)}
+.pdf-ic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:#2f7a70}
+.bthumbs-t{font:700 16px "Noto Sans KR";color:var(--mute);margin:20px 0 10px}
+.bthumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bthumbs button{padding:0;aspect-ratio:1;border:3px solid transparent;border-radius:14px;overflow:hidden;background:var(--soft);cursor:pointer}
+.bthumbs button.on{border-color:#2f7a70}.bthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.bfoot{padding:12px clamp(18px,4vw,36px) max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.bapply{width:100%;justify-content:center;min-height:56px;font-size:18px;background:#2f7a70;border-radius:16px}
 .sample{font-size:13px;color:var(--mute);text-align:center;padding:10px;background:var(--soft)}
 </style>
 </head>
@@ -283,7 +318,11 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
     <h1>한국심리교육협회</h1>
     <p>심리학적 이해와 전문적인 교육을 바탕으로 사람의 마음을 이해하고 건강한 변화를 지원하는 상담 전문가를 양성합니다.</p>
   </div>
-  <div class="scroll-hint">스크롤하여 더 알아보기<i></i></div>
+  <button type="button" class="promo" data-brochure>
+    <img src="images/about3.jpg" alt="" class="promo-th">
+    <span class="promo-tx"><span><em class="new-b">NEW</em><b>2026 하반기 마음성장 프로그램</b></span><small>교육 과정 및 안내서를 확인해보세요.</small></span>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
 </section>
 
 <section class="band" id="about">
@@ -425,7 +464,7 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
       <p class="lead">4학기 32주 과정으로, 매주 월·수·금 오전 또는 저녁반 중 원하는 시간에 참여할 수 있습니다.</p>
       <ul class="terms"><li>오전반 10:30–12:00 · 저녁반 19:30–21:00 (1회 1시간 30분)</li><li>학기별 출석률 80% 이상 시 다음 학기 진급</li><li>프로그램 종료 후 개인정보 즉시 파기</li></ul>
       <div class="file"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#ff6b4a"/><path d="M26 2v10h10" fill="#ffb19f"/><text x="20" y="36" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">PDF</text></svg><div><b>프로그램 안내서.pdf</b><small>안내 자료 파일 자리</small></div></div>
-      <div class="actions"><button class="btn" data-open>신청하기</button><a class="btn ghost" href="#program">공지사항 보기</a></div>
+      <div class="actions"><button class="btn" data-open>신청하기</button><button class="btn ghost" type="button" data-brochure>안내서 보기</button></div>
     </div>
   </div>
 </section>
@@ -468,6 +507,28 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
         <h4>자기소개</h4><p id="pIntro"></p>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="modal bmodal" id="bmodal" role="dialog" aria-modal="true" aria-labelledby="bTitle">
+  <div class="bsheet">
+    <div class="grab" aria-hidden="true"></div>
+    <button class="x" data-bclose aria-label="닫기">×</button>
+    <div class="bbody">
+      <em class="new-b">NEW</em>
+      <h3 id="bTitle">2026 하반기 마음성장 프로그램</h3>
+      <p class="bdesc">한국심리교육협회의 2026년 하반기 마음성장 교육 과정 및 안내 소식입니다.</p>
+      <div class="bro">
+        <div class="bro-track" id="broTrack"></div>
+        <button class="bro-nav prev" id="broPrev" aria-label="이전 페이지"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="bro-nav next" id="broNext" aria-label="다음 페이지"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="dots" id="broDots"></div>
+      <a class="pdf" id="broPdf" hidden target="_blank" rel="noopener"><span class="pdf-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span><b>마음성장 프로그램 안내서 PDF</b><small id="broPdfMeta">PDF</small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+      <h4 class="bthumbs-t">관련 이미지 <span id="broCount"></span></h4>
+      <div class="bthumbs" id="broThumbs"></div>
+    </div>
+    <div class="bfoot"><button class="btn bapply" id="bApply"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>신청하기</button></div>
   </div>
 </div>
 
@@ -611,6 +672,30 @@ const modal=$('#modal');
 const open=e=>{e&&e.preventDefault();modal.classList.add('open');$('#formView').hidden=false;$('#doneView').hidden=true;document.body.style.overflow='hidden';setTimeout(()=>$('#nm').focus(),50)};
 const close=()=>{modal.classList.remove('open');document.body.style.overflow=''};
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',open));
+/* ===== 프로그램 브로셔 (하단 시트) ===== */
+/* 브로셔 페이지 이미지와 안내서 PDF 주소를 여기서 바꾸면 됩니다 */
+const BROCHURE=['images/about3.jpg','images/about2.jpg','images/about1.jpg'];
+const BROCHURE_PDF={url:'',meta:''};
+const bm=$('#bmodal'),bt=$('#broTrack'),bd=$('#broDots'),bth=$('#broThumbs');
+let bi=0;
+bt.innerHTML=BROCHURE.map((u,i)=>`<div><img src="${u}" alt="안내서 ${i+1}쪽" loading="lazy"></div>`).join('');
+bd.innerHTML=BROCHURE.map((_,i)=>`<button type="button" aria-label="${i+1}쪽"></button>`).join('');
+bth.innerHTML=BROCHURE.map((u,i)=>`<button type="button" aria-label="${i+1}쪽 보기"><img src="${u}" alt="" loading="lazy"></button>`).join('');
+$('#broCount').textContent=`(${BROCHURE.length})`;
+if(BROCHURE_PDF.url){const a=$('#broPdf');a.href=BROCHURE_PDF.url;a.hidden=false;$('#broPdfMeta').textContent=BROCHURE_PDF.meta||'PDF'}
+const bMark=()=>{[...bd.children].forEach((b,i)=>b.classList.toggle('on',i===bi));[...bth.children].forEach((b,i)=>b.classList.toggle('on',i===bi))};
+const bGo=i=>{bi=(i+BROCHURE.length)%BROCHURE.length;bt.scrollTo({left:bt.clientWidth*bi,behavior:'smooth'});bMark()};
+bt.addEventListener('scroll',()=>{const i=Math.round(bt.scrollLeft/bt.clientWidth);if(i!==bi){bi=i;bMark()}},{passive:true});
+$('#broPrev').onclick=()=>bGo(bi-1);$('#broNext').onclick=()=>bGo(bi+1);
+bd.addEventListener('click',e=>{const b=e.target.closest('button');if(b)bGo([...bd.children].indexOf(b))});
+bth.addEventListener('click',e=>{const b=e.target.closest('button');if(b)bGo([...bth.children].indexOf(b))});
+function openB(e){e&&e.preventDefault();bm.classList.add('open');document.body.style.overflow='hidden';bi=0;bMark();requestAnimationFrame(()=>bt.scrollTo({left:0}))}
+function closeB(){bm.classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('[data-brochure]').forEach(b=>b.addEventListener('click',openB));
+bm.addEventListener('click',e=>{if(e.target===bm||e.target.closest('[data-bclose]'))closeB()});
+document.addEventListener('keydown',e=>{if(!bm.classList.contains('open'))return;if(e.key==='Escape')closeB();if(e.key==='ArrowRight')bGo(bi+1);if(e.key==='ArrowLeft')bGo(bi-1)});
+$('#bApply').addEventListener('click',()=>{closeB();open()});
+
 $('#close').onclick=close;$('#again').onclick=close;
 modal.addEventListener('click',e=>{if(e.target===modal)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
