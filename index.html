@@ -205,9 +205,9 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
 .areas li{display:grid;gap:8px;color:var(--ink)}.areas svg{color:var(--deep)}
 .areas h3{font-size:clamp(19px,2vw,22px);margin-top:6px}.areas p{margin:0;color:var(--mute)}
 @media(max-width:600px){.areas{grid-template-columns:minmax(0,1fr)}}
-.catalog{margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
-.cat-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
-.cat-head h3{font-size:22px}.cat-head h3 span{color:var(--acc);font-size:16px;margin-left:6px}
+.catalog{}
+.cat-head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin-bottom:24px!important;justify-content:space-between;margin-bottom:16px}
+.cat-head h2 span{color:var(--acc);font-size:17px;margin-left:8px;font-weight:500}
 .cat-head input{flex:0 1 320px;font:16px "Noto Sans KR";min-height:46px;padding:0 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:inherit}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
 .tabs button{flex:none;min-height:42px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:500 15px "Noto Sans KR";cursor:pointer;white-space:nowrap}
@@ -374,11 +374,8 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
 
 <section class="band soft" id="business">
   <div class="wrap">
-    <div class="head"><div><div class="label">PROGRAMS</div><h2>교육 과정</h2></div><div class="arrows" data-for="bizTrack"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
-    <div class="track courses" id="bizTrack"><img src="images/course1.jpg" alt="기초 과정 — 상담의 기초와 심리학적 이해" loading="lazy"><img src="images/course2.jpg" alt="심화 과정 — 상담 실제와 사례 중심 역량 강화" loading="lazy"><img src="images/course3.jpg" alt="실습·슈퍼비전 — 실무 경험과 전문적 피드백" loading="lazy"><img src="images/course4.jpg" alt="전문가 자격과정 — 상담 전문가로서의 자격과 윤리 확립" loading="lazy"></div>
-    <div class="swipe">← 좌우로 넘겨 보세요 →</div>
     <div class="catalog" id="catalog">
-      <div class="cat-head"><h3>전체 교육과정 <span id="catTotal"></span></h3>
+      <div class="cat-head"><div><div class="label">PROGRAMS</div><h2>교육과정 <span id="catTotal"></span></h2></div>
         <label class="sr-only" for="cq">과정명 검색</label><input id="cq" type="search" placeholder="과정명 검색 (예: 미술, 코딩)" autocomplete="off"></div>
       <div class="tabs" id="catTabs" role="tablist"></div>
       <p class="cat-meta" id="catMeta" aria-live="polite"></p>
