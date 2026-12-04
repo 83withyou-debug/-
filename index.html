@@ -169,6 +169,7 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
 .psearch input{flex:1 1 240px;padding-left:44px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235a6e75' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l4 4'/%3E%3C/svg%3E") no-repeat 18px center}
 .psearch select{flex:0 1 160px}
 .pmeta{font-size:14px;color:var(--mute);margin:0 0 14px;min-height:20px}
+.advisor{cursor:default}.advisor:hover{transform:none}
 .person{cursor:pointer;text-align:left;font:inherit;color:inherit}
 .empty{flex:1 0 100%!important;padding:40px 20px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:20px}
 .psheet{max-width:820px}
@@ -190,7 +191,7 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
 .sres .th img{width:100%;height:100%;object-fit:cover}
 .sres b{display:block;font-size:17px}.sres small{color:var(--mute)}
 .sres .none{padding:24px;text-align:center;color:var(--mute)}
-.bigsearch{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:0 20px;margin:-8px 0 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--mute);font:16px "Noto Sans KR";cursor:pointer;text-align:left}
+.bigsearch{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;min-height:56px;padding:0 20px;margin:-8px 0 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--mute);font:16px "Noto Sans KR";cursor:pointer;text-align:left}
 .bigsearch:hover{border-color:var(--acc)}
 .pgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
 .pphoto img{width:100%;height:auto;display:block;border-radius:16px;background:var(--soft)}
@@ -260,14 +261,8 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
 
 <section class="band" id="people">
   <div class="wrap">
-    <div class="head"><div><div class="label">FACULTY &amp; RESEARCHERS</div><h2>연구진 및 교수진</h2><p class="lead">현장 경험이 풍부한 상담·교육 전문가들이 함께합니다.</p></div><div class="arrows" data-for="pplTrack"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
-    <div class="psearch">
-      <label class="sr-only" for="q">이름 검색</label>
-      <input id="q" type="search" placeholder="이름으로 검색" autocomplete="off" enterkeyhint="search">
-      <label class="sr-only" for="reg">지역</label>
-      <select id="reg"><option value="">전체 지역</option></select>
-    </div>
-    <p class="pmeta" id="pmeta" aria-live="polite"></p>
+    <div class="head"><div><div class="label">ADVISORY BOARD</div><h2>자문위원</h2><p class="lead">현장 경험이 풍부한 상담·교육 전문가들이 협회와 함께합니다.</p></div><div class="arrows" data-for="pplTrack"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
+    <button type="button" class="bigsearch" data-search><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M14 14l4.5 4.5"/></svg>연구진 이름으로 검색하기</button>
     <div class="track" id="pplTrack"></div>
   </div>
 </section>
@@ -378,11 +373,6 @@ const biz=[
 /* ===== 연구진: 구글폼 → 구글 시트 '공개용' 탭 ===== */
 /* 시트를 [파일 → 공유 → 웹에 게시 → 공개용 탭 · CSV]로 게시한 주소를 아래에 넣으면 실제 응답을 불러옵니다. */
 const SHEET_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQGLkkb-shOgg4368_2unsbM2JgOx3rvcuvyrloACdGvjRaTq5SviXRXteV8HL-B8YwqaFF-Nea5ajH/pub?gid=1974628701&single=true&output=csv';
-const SAMPLE=[
- {name:"김하늘",role:"협회장",region:"서울",field:"개인상담, 부부·가족상담",career:"2015.1-2016.3 | OO상담센터 상담사\n2016.4-2020.12 | OO대학교 학생상담센터\n現 한국심리교육협회 협회장",intro:"내담자의 이야기를 끝까지 듣는 것에서 상담이 시작된다고 믿습니다.",photo:"images/person1.jpg"},
- {name:"박서윤",role:"교육이사",region:"경기",field:"집단상담, 슈퍼비전",career:"前 OO청소년상담복지센터 팀장\n前 OO구 정신건강복지센터 자문위원\n現 OO 강사",intro:"함께 배우며 성장하는 상담 공동체를 만들어 가고 있습니다.",photo:"images/person2.jpg"},
- {name:"이도현",role:"연구위원",region:"부산",field:"심리검사, 교재 개발",career:"2012.3-2018.2 | OO연구소 연구원\n現 한국심리교육협회 연구위원",intro:"현장에서 바로 쓰이는 교육 자료를 연구합니다.",photo:"images/person3.jpg"}
-];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
 /* 드라이브 링크(open?id=… / file/d/…)를 화면에 보이는 이미지 주소로 바꿈 */
@@ -390,25 +380,19 @@ function drive(u){const m=String(u||'').match(/(?:id=|\/d\/)([\w-]{20,})/);retur
 function fromRows(rows){const h=rows.shift().map(x=>x.trim());const col=k=>h.findIndex(x=>x.includes(k));
  const c={region:col('지역'),role:col('직책'),name:col('이름'),field:col('전문'),career:col('경력'),intro:col('자기소개'),photo:col('이미지')};
  return rows.filter(r=>c.name>-1&&(r[c.name]||'').trim()).map(r=>({region:r[c.region]||'',role:r[c.role]||'',name:r[c.name].trim(),field:r[c.field]||'',career:r[c.career]||'',intro:r[c.intro]||'',photo:drive(r[c.photo])}))}
-let people=SAMPLE;
-const pT=$('#pplTrack'),qI=$('#q'),rS=$('#reg'),pm=$('#pmodal');
+let people=[];   /* 검색용: 구글 시트 공개용 탭에서 불러옴 */
+/* 자문위원 카드 (섹션에 고정 표시) */
+const ADVISORS=[{name:"김하늘",photo:"images/person1.jpg"},{name:"박서윤",photo:"images/person2.jpg"},{name:"이도현",photo:"images/person3.jpg"}];
+const pT=$('#pplTrack'),pm=$('#pmodal');
 const initial=n=>esc(n.slice(-2));
 const pic=p=>p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)} 사진" data-n="${initial(p.name)}" loading="lazy" referrerpolicy="no-referrer">`:`<div class="ph">${initial(p.name)}</div>`;
 /* 사진을 못 불러오면(드라이브 비공개 등) 이름 글자로 대체 */
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.n){const d=document.createElement('div');d.className='ph';d.textContent=t.dataset.n;t.replaceWith(d)}},true);
-function list(){const q=qI.value.trim().replace(/\s/g,''),r=rS.value;return people.filter(p=>(!q||p.name.replace(/\s/g,'').includes(q))&&(!r||p.region===r))}
-function render(){const L=list();
- pT.innerHTML=L.length?L.map(p=>`<button type="button" class="card person" data-i="${people.indexOf(p)}"><div class="photo">${pic(p)}</div><div><span class="role">${esc(p.role)}${p.region?' · '+esc(p.region):''}</span><h3>${esc(p.name)}</h3></div><p>${esc(String(p.field).split(/\n/)[0])}</p></button>`).join(''):`<div class="empty">'${esc(qI.value)}' 이름의 연구진이 없습니다.</div>`;
- $('#pmeta').textContent=qI.value||rS.value?`검색 결과 ${L.length}명`:`전체 ${people.length}명 · 카드를 누르면 프로필이 열립니다`;
- return L}
+pT.innerHTML=ADVISORS.map(p=>`<article class="card person advisor"><div class="photo">${pic(p)}</div><div><span class="role">자문위원</span><h3>${esc(p.name)}</h3></div></article>`).join('');
 function openP(p){$('#pPhoto').innerHTML=pic(p);$('#pName').textContent=p.name;$('#pField').textContent=p.field;$('#pIntro').textContent=p.intro;
  $('#pCareer').innerHTML=String(p.career).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
  pm.classList.add('open');document.body.style.overflow='hidden';pm.querySelector('.x').focus()}
 function closeP(){pm.classList.remove('open');document.body.style.overflow=''}
-function fillRegions(){const R=[...new Set(people.map(p=>p.region).filter(Boolean))].sort();rS.innerHTML='<option value="">전체 지역</option>'+R.map(x=>`<option>${esc(x)}</option>`).join('')}
-pT.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openP(people[+b.dataset.i])});
-qI.addEventListener('input',render);rS.addEventListener('change',render);
-qI.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const L=render();if(L.length===1)openP(L[0])}});
 pm.addEventListener('click',e=>{if(e.target===pm||e.target.closest('[data-pclose]'))closeP()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pm.classList.contains('open'))closeP()});
 /* 연구진 검색 팝업: 이름 입력 → 검색 → 프로필 */
@@ -430,8 +414,7 @@ sr.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){close
 sm.addEventListener('click',e=>{if(e.target===sm||e.target.closest('[data-sclose]'))closeS()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sm.classList.contains('open'))closeS()});
 document.querySelectorAll('[data-search]').forEach(a=>a.addEventListener('click',openS));
-fillRegions();render();
-if(SHEET_CSV){$('#pmeta').textContent='연구진 정보를 불러오는 중…';fetch(SHEET_CSV).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const d=fromRows(parseCSV(t));if(d.length){people=d;fillRegions()}render()}).catch(()=>{render();$('#pmeta').textContent='연구진 정보를 불러오지 못해 예시를 보여드립니다.'})}
+if(SHEET_CSV){fetch(SHEET_CSV).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{people=fromRows(parseCSV(t))}).catch(()=>{people=[]})}
 
 const goals=["대학·지자체 협력으로 청소년의 정체성 형성을 지원합니다","전국 단위 자기이해 전문가를 꾸준히 양성합니다","데이터 기반 분석 도구를 고도화합니다","지역 거점 파트너 센터를 넓혀 갑니다","교구 물류와 보급 과정을 자동화합니다"];
 
