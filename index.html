@@ -359,6 +359,11 @@ footer{background:#161f47!important}
  .hero-copy .chips span:not(:last-child)::after{margin:0 .45em}
  .hero-copy .chips span{white-space:nowrap}
 }
+
+/* 글자 없는 사진 위 왼쪽 네이비 그라데이션 */
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,32,74,.6) 0%,rgba(14,32,74,0) 16%),linear-gradient(90deg,rgba(14,32,74,.94) 0%,rgba(14,32,74,.86) 30%,rgba(14,32,74,.55) 52%,rgba(14,32,74,0) 72%)}
+.hero::after{z-index:1}
+@media(max-width:760px){.hero::before{background:linear-gradient(90deg,rgba(14,32,74,.35),rgba(14,32,74,0) 70%)}}
 </style>
 </head>
 <body>
@@ -380,7 +385,7 @@ footer{background:#161f47!important}
 </header>
 
 <section class="hero" id="top">
-  <img class="bg" src="images/hero_bg.jpg?v=1" alt="" width="1672" height="941">
+  <img class="bg" src="images/hero_photo.jpg?v=1" alt="" width="1672" height="941">
   <div class="hero-copy">
     <span class="bar" aria-hidden="true"></span>
     <p class="en">KOREA PSYCHOLOGY EDUCATION ASSOCIATION</p>
