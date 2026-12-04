@@ -331,9 +331,7 @@ footer h3{color:#fff;font-size:16px;margin-bottom:12px}footer ul{list-style:none
     <div class="pgrid">
       <div class="pphoto" id="pPhoto"></div>
       <div>
-        <span class="role" id="pRole"></span>
-        <h3 id="pName" style="font-size:28px;margin:2px 0 4px"></h3>
-        <p class="preg" id="pReg"></p>
+        <h3 id="pName" style="font-size:30px;margin:4px 0 0"></h3>
         <h4>전문 분야</h4><p id="pField"></p>
         <h4>경력</h4><ul id="pCareer"></ul>
         <h4>자기소개</h4><p id="pIntro"></p>
@@ -403,7 +401,7 @@ function render(){const L=list();
  pT.innerHTML=L.length?L.map(p=>`<button type="button" class="card person" data-i="${people.indexOf(p)}"><div class="photo">${pic(p)}</div><div><span class="role">${esc(p.role)}${p.region?' · '+esc(p.region):''}</span><h3>${esc(p.name)}</h3></div><p>${esc(String(p.field).split(/\n/)[0])}</p></button>`).join(''):`<div class="empty">'${esc(qI.value)}' 이름의 연구진이 없습니다.</div>`;
  $('#pmeta').textContent=qI.value||rS.value?`검색 결과 ${L.length}명`:`전체 ${people.length}명 · 카드를 누르면 프로필이 열립니다`;
  return L}
-function openP(p){$('#pPhoto').innerHTML=pic(p);$('#pRole').textContent=p.role;$('#pName').textContent=p.name;$('#pReg').textContent=p.region?p.region+' 지역':'';$('#pField').textContent=p.field;$('#pIntro').textContent=p.intro;
+function openP(p){$('#pPhoto').innerHTML=pic(p);$('#pName').textContent=p.name;$('#pField').textContent=p.field;$('#pIntro').textContent=p.intro;
  $('#pCareer').innerHTML=String(p.career).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
  pm.classList.add('open');document.body.style.overflow='hidden';pm.querySelector('.x').focus()}
 function closeP(){pm.classList.remove('open');document.body.style.overflow=''}
